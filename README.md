@@ -2,7 +2,7 @@
 
 스포츠 OTT 구독 서비스의 **"경기별 신규 판매량" 리포팅을 데이터 추출부터 대시보드 반영까지 자동화한 개인 프로젝트**입니다.
 
-실무에서 `SQL 추출 → 엑셀 가공 → 스프레드시트 수동 업데이트 → Looker Studio 수치 반영`으로 반복하던 리포팅 프로세스를, 개인 환경에서 Python 파이프라인으로 재현했습니다. 모든 데이터는 구독 서비스의 데이터 구조를 직접 설계해 생성한 가상 데이터이며, 실제 서비스 데이터는 사용하지 않았습니다.
+실무에서 `SQL 추출 → 엑셀 가공 → 스프레드시트 수동 업데이트 → Google Data Studio 수치 반영`으로 반복하던 리포팅 프로세스를, 개인 환경에서 Python 파이프라인으로 재현했습니다. 모든 데이터는 구독 서비스의 데이터 구조를 직접 설계해 생성한 가상 데이터이며, 실제 서비스 데이터는 사용하지 않았습니다.
 
 > Read the Data. Move the User.
 
@@ -10,13 +10,13 @@
 
 ```
 [데이터 생성]          [추출·가공]              [업로드]            [시각화]
-generate_ott_data_v3  →  build_daily_sales   →  upload_to_sheets  →  Looker Studio
+generate_ott_data_v3  →  build_daily_sales   →  upload_to_sheets  →  Google Data Studio
 (가상 데이터 → SQLite)   (SQL 추출 + pandas 피벗)  (gspread 자동 업로드)   (자동 갱신)
 ```
 
 - **데이터 생성**: 구독자 1만 명, 경기 일정 842건, 결제 이벤트(최초/복귀), 시청 로그 53만 행을 시뮬레이션하여 SQLite에 적재
 - **추출·가공**: SQL로 결제-경기 데이터를 조인 추출 후, `일자 × 경기 × 권종(최초/복귀)` wide 포맷으로 피벗
-- **업로드**: gspread + 서비스 계정으로 Google Sheets에 자동 반영 → 연동된 Looker Studio 대시보드가 자동 갱신
+- **업로드**: gspread + 서비스 계정으로 Google Sheets에 자동 반영 → 연동된 Google Data Studio 대시보드가 자동 갱신
 
 ## 데이터 설계 포인트
 
@@ -67,7 +67,7 @@ jupyter notebook match_sales_regression.ipynb   # 회귀분석 (portfolio.db 필
 
 ## 기술 스택
 
-`Python` `pandas` `statsmodels` `SQLite` `gspread` `Google Sheets API` `Looker Studio`
+`Python` `pandas` `statsmodels` `SQLite` `gspread` `Google Sheets API` `Google Data Studio`
 
 ## 만든 사람
 
